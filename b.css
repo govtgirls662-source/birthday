@@ -402,3 +402,15 @@ button {
     display: block;
     margin: 12px auto;
 }
+.cat-container {
+    background-color: white;
+    padding: 10px;
+    border-radius: 20px;
+}
+.cat {
+    width: 250px;
+    height: auto;
+    display: block;
+    margin: 20px auto;
+    background: transparent;
+}
