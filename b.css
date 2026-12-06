@@ -1,4 +1,92 @@
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 * {
     margin: 0;
     padding: 0;
@@ -338,4 +426,10 @@ body {
 #angryCat {
     animation: none !important;
     transform: none !important;
+}
+#happyCat {
+    width: 250px !important;
+    max-width: 95vw !important;
+    height: auto !important;
+    animation: none !important;
 }
