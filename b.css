@@ -325,3 +325,17 @@ body {
         padding: 30px 18px;
     }
 }
+/* Remove the card appearance */
+.content {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+/* Stop the happy and angry cat stickers from moving */
+#happyCat,
+#angryCat {
+    animation: none !important;
+    transform: none !important;
+}
