@@ -339,8 +339,8 @@ body {
     transform: none !important;
 }
 #happyCat {
-    width: 450px !important;
-    max-width: 95vw !important;
+    width: 90vw !important;
+    max-width: 400px !important;
     height: auto !important;
     animation: none !important;
 }
