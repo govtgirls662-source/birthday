@@ -62,9 +62,5 @@ noButton.addEventListener("click", function () {
 });
 
 yesButton.addEventListener("click", function () {
-
-    content.style.display = "none";
-
-    nextScreen.classList.add("show");
-
+    window.location.href = "surprise.html";
 });
