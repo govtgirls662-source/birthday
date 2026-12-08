@@ -355,3 +355,110 @@ body {
     height: auto;
     animation: none !important;
 }
+/* Handwritten pink welcome page */
+
+body {
+    background: white;
+    color: #d58da5;
+    font-family: "Caveat", cursive;
+}
+
+h1,
+h2,
+p,
+.small-note,
+.subtext,
+.tiny-message {
+    font-family: "Caveat", cursive;
+    color: #d58da5;
+    font-weight: normal;
+}
+
+h1 {
+    font-size: clamp(36px, 9vw, 50px);
+    line-height: 1.3;
+}
+
+.subtext {
+    font-size: 25px;
+}
+
+.small-note {
+    font-size: 22px;
+}
+
+.tiny-message {
+    font-size: 19px;
+}
+
+.yes-button,
+.no-button {
+    font-family: "Caveat", cursive;
+    font-size: 23px;
+    color: #c77f98;
+    background: #fff1f5;
+    border: 1px solid #f0cbd8;
+    border-radius: 30px;
+}
+
+.decor {
+    color: #e7b9c9;
+}
+/* Force the welcome heading to pink handwritten text */
+#question,
+#question span {
+    color: #d58da5 !important;
+    font-family: "Caveat", cursive !important;
+    font-weight: normal !important;
+}
+
+/* Make all welcome text handwritten */
+.content p,
+.content h1,
+.content h1 span {
+    font-family: "Caveat", cursive !important;
+}
+
+/* Keep Yes and No pink, including while clicking */
+.yes-button,
+.no-button,
+.yes-button:hover,
+.no-button:hover,
+.yes-button:active,
+.no-button:active,
+.yes-button:focus,
+.no-button:focus {
+    color: #c77f98 !important;
+    background-color: #fff1f5 !important;
+    border-color: #f0cbd8 !important;
+    font-family: "Caveat", cursive !important;
+    outline-color: #e7b9c9 !important;
+    box-shadow: none !important;
+}
+
+/* Prevent green click/tap highlight */
+button {
+    -webkit-tap-highlight-color: #fff1f5;
+}
+.yes-button,
+.no-button,
+.yes-button:hover,
+.no-button:hover,
+.yes-button:active,
+.no-button:active,
+.yes-button:focus,
+.no-button:focus {
+    background: #fce4ec !important;
+    background-color: #fce4ec !important;
+    color: #c77f98 !important;
+    border: 1px solid #edc1d1 !important;
+}
+.yes-button:hover {
+    background-color: #7189A5 !important;
+    color: white !important;
+}
+
+.no-button:hover {
+    background-color: #D8B8C8 !important;
+    color: white !important;
+}
