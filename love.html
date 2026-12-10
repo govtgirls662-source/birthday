@@ -187,39 +187,59 @@
     display: none;
 }
 
-/* Heart visible only on mobile */
+/* Hidden on laptop */
+.mobile-heart {
+    display: none;
+}
+
+/* Visible only on mobile */
 @media (max-width: 480px) {
-    .love-message::before {
-        content: "♥";
+    .mobile-heart {
         display: block;
         position: absolute;
+
+        width: 390px;
+        max-width: 100vw;
+        height: auto;
+
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
 
-        font-size: 340px;
-        color: #E8753B;
-        opacity: 0.25;
-        z-index: -1;
+        fill: #F07832;
+        opacity: 0.55;
+
+        z-index: 0;
         pointer-events: none;
+    }
+
+    .love-line {
+        position: relative;
+        z-index: 2;
     }
 }
     </style>
 </head>
 
 <body>
-
+    <svg class="mobile-heart" viewBox="0 0 300 270" aria-hidden="true">
+    <path d="M150 260
+    C125 235 20 160 20 90
+    C20 25 95 5 140 65
+    C145 72 150 82 150 82
+    C150 82 155 72 160 65
+    C205 5 280 25 280 90
+    C280 160 175 235 150 260Z"/>
+</svg>
     <div class="love-message">
     <div class="love-line">
         <span class="word word-i">I</span>
         <span class="word word-love">LOVE</span>
     </div>
-
     <div class="love-line you-line">
         <span class="word word-you">YOU</span>
     </div>
 </div>
-
     <div class="top-stripes"></div>
     <div class="bottom-stripes"></div>
 </div>
