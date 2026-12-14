@@ -84,16 +84,21 @@
         color: var(--rose);
         font-size: 30px;
     }
-
-    @media (max-width: 380px) {
-        .cats {
-            gap: 2px;
-        }
-
-        .cat-link {
-            font-size: 18px;
-        }
+        @media (max-width: 380px) {
+    .cats {
+        gap: 2px;
     }
+
+    .cat-link {
+        font-size: 18px;
+    }
+
+    .cat-link img {
+        width: 120%;
+        max-width: none;
+        height: auto;
+    }
+}
     .cat-link {
     opacity: 0;
     animation: catAppear 0.7s ease forwards;
@@ -126,7 +131,7 @@
 </head>
 
 <body>
-    <h1>Choose one cat<br>to open your gift ♡</h1>
+    <h1>Choose one cat<br>to open your gift</h1>
 
     <p class="subtitle">
         Each little cat is hiding<br>
