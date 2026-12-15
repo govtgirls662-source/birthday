@@ -186,38 +186,52 @@
         }
         /* MOBILE */
         @media (max-width: 480px) {
-            .page {
-                transform: translateY(-155px);
-            }
-            .banner-wrap {
-                width: 85%;
-            }
-            .birthday-banner {
-                padding: 18px 12px;
-            }
-            .birthday-banner h1 {
-                font-size: 25px;
-            }
-            .cat-sticker {
-                width: 150px;
-                right: 7px;
-                top: -82px;
-            }
-            .pink-bow {
-                width: 130px;
-                top: -35px;
-                left: -27px;
-            }
-            .birthday-message {
-                font-size: 22px;
-                line-height: 1.3;
-                margin-top: 16px;
-            }
-            .cat-cake {
-                width: 155px;
-                left: 5px;
-            }
-        }
+
+    .page {
+        transform: none;
+        min-height: auto;
+        padding: 110px 18px 40px;
+    }
+
+    .banner-wrap {
+        width: 85%;
+    }
+
+    .birthday-banner {
+        padding: 18px 12px;
+    }
+
+    .birthday-banner h1 {
+        font-size: 25px;
+    }
+
+    .cat-sticker {
+        width: 150px;
+        right: 7px;
+        top: -82px;
+    }
+
+    .pink-bow {
+        width: 130px;
+        top: -35px;
+        left: -27px;
+    }
+
+    .birthday-message {
+        font-size: 22px;
+        line-height: 1.3;
+        margin-top: 16px;
+    }
+
+    .cat-cake {
+        position: relative;
+        width: 155px;
+        left: auto;
+        bottom: auto;
+        align-self: flex-start;
+        margin: 65px 0 20px 5px;
+    }
+}
         /* SHORT SCREENS */
         @media (max-height: 650px) {
           .page {
