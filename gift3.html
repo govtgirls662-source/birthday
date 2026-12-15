@@ -255,21 +255,21 @@
             }
         }
     @media (max-width: 900px) {
-    .cat-cake {
-    position: relative !important;
-    width: 260px !important;
-    max-width: 75vw;
-    height: auto;
-    left: -15px;
-    bottom: auto;
-    align-self: flex-start;
-    margin: auto 0 65px !important;
-    transform: none;
-}
     .page {
+        position: relative;
         min-height: 100svh;
-        padding-bottom: 65px;
     }
+    .cat-cake {
+        position: absolute !important;
+        width: 260px !important;
+        max-width: 75vw;
+        height: auto;
+        left: -15px;
+        bottom: 15px;
+        margin: 0 !important;
+        z-index: 7;
+    }
+}
     </style>
 </head>
 <body>
