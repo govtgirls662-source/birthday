@@ -291,6 +291,34 @@
     pointer-events: none;
     transform: rotate(-15deg);
 }
+.deserve-text {
+    position: relative;
+    display: inline-block;
+    max-width: 90%;
+    padding: 15px 25px;
+    margin: 20px auto;
+    font-family: "Caveat", cursive;
+    font-size: 25px;
+    line-height: 1.3;
+    color: #80584B;
+    text-align: center;
+    isolation: isolate;
+}
+.deserve-text::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #F6C5B3;
+    clip-path: polygon(
+        3% 18%, 12% 8%, 25% 12%,
+        40% 3%, 55% 10%, 72% 4%,
+        88% 12%, 98% 20%, 95% 38%,
+        99% 58%, 92% 78%, 80% 88%,
+        65% 84%, 48% 96%, 30% 88%,
+        14% 95%, 2% 78%, 5% 55%
+    );
+    z-index: -1;
+}
 }
     </style>
 </head>
@@ -312,6 +340,10 @@
                 fill your life with happiness,<br>
                 and make all your dreams come true
             </p>
+            <div class="deserve-text">
+    You deserve all the love,<br>
+    joy and good things in this world ♡
+</div>
             <img src="mwa.png"
                  class="cat-sticker"
                  alt="Cute birthday cat"
