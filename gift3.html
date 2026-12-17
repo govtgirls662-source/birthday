@@ -279,7 +279,7 @@
     .bottom-decoration {
     bottom: 0;
     height: 90px;
-    transform: translateY(-10px);
+    transform: translateY(-10px) !important;
     }
     .happy-cloud {
     position: absolute;
@@ -293,7 +293,7 @@
 }
 .deserve-image {
     display: block;
-    width: 100px;
+    width: 600px;
     max-width: 650px;
     height: auto;
     margin: 20px auto;
@@ -302,43 +302,32 @@
 .decorations {
     position: absolute;
     inset: 0;
-    width: 100%;
-    min-height: 100%;
-    overflow: hidden;
     pointer-events: none;
-    z-index: 6;
+    overflow: hidden;
+    z-index: 1;
 }
-
 .heart, .star {
     position: absolute;
     user-select: none;
 }
-
+/* Small hearts on the sides */
 .heart {
     color: #E98F79;
-    font-size: 27px;
+    font-size: 21px;
 }
-
+.h1 { left: 2%; top: 18%; transform: rotate(-15deg); }
+.h2 { right: 2%; top: 32%; }
+.h3 { left: 3%; top: 57%; }
+.h4 { right: 3%; top: 72%; }
+/* Small stars on the sides */
 .star {
     color: #F2B84B;
-    font-size: 30px;
+    font-size: 23px;
 }
-
-/* Hearts */
-.h1 { top: 12%; left: 8%; transform: rotate(-15deg); }
-.h2 { top: 28%; right: 9%; font-size: 20px; }
-.h3 { top: 48%; left: 4%; font-size: 23px; }
-.h4 { top: 68%; right: 5%; font-size: 19px; }
-.h5 { top: 85%; left: 17%; }
-
-/* Stars */
-.s1 { top: 9%; right: 20%; }
-.s2 { top: 22%; left: 24%; }
-.s3 { top: 39%; right: 4%; }
-.s4 { top: 57%; left: 12%; }
-.s5 { top: 76%; right: 18%; }
-.s6 { top: 91%; left: 48%; }
-}
+.s1 { left: 3%; top: 28%; }
+.s2 { right: 3%; top: 15%; }
+.s3 { left: 2%; top: 78%; }
+.s4 { right: 2%; top: 53%; }
     </style>
 </head>
 <body>
