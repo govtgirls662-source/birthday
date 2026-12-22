@@ -48,38 +48,34 @@
         .memory-next:hover {
             background: #526B89;
         }
-
-        /* Caption */
-
         .memory-caption {
-            width: 80%;
-            margin: 25px auto;
-            text-align: center;
-            color: #8B1725;
-            font-family: 'Comic Sans MS', cursive;
-            font-size: 23px;
-            line-height: 1.5;
-        }
-
+    position: relative;
+    transform: translateY(-310px);
+    width: 80%;
+    margin: 0 auto 25px;
+    text-align: center;
+    color: #8B1725;
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 23px;
+    line-height: 1.5;
+}
         /* Music player */
-
         .music-player {
-            width: 80%;
-            max-width: 340px;
-            margin: 25px auto;
-            background: #FFFCF8;
-            border: 2px solid #8B1725;
-            border-radius: 25px;
-            padding: 10px;
-            box-shadow: 0 3px 5px #00000020;
-        }
-
+    width: 80%;
+    max-width: 350px;
+    margin: 25px auto;
+    background: #FFFCF8;
+    border: 2px solid #8B1725;
+    border-radius: 25px;
+    padding: 6px 12px;
+    box-shadow: 0 3px 5px #00000020;
+    transform: translateY(-330px);
+}
         .music-top {
             display: flex;
             align-items: center;
             gap: 12px;
         }
-
         .music-icon {
             width: 55px;
             height: 45px;
@@ -87,26 +83,21 @@
             border-radius: 9px;
             display: block;
         }
-
         .music-info {
             flex: 1;
             text-align: left;
         }
-
         .music-info h3 {
             color: #8B1725;
             font-size: 15px;
             margin: 0 0 4px;
         }
-
         .music-info p {
             color: #8B1725;
             font-size: 12px;
             margin: 0;
         }
-
         /* Heart button */
-
         .music-heart {
             background: transparent;
             border: none;
@@ -114,7 +105,6 @@
             padding: 0;
             flex-shrink: 0;
         }
-
         .music-heart svg {
             width: 30px;
             height: 30px;
@@ -123,13 +113,10 @@
             stroke-width: 1.5;
             transition: fill 0.3s ease;
         }
-
         .music-heart.liked svg {
             fill: #bb0000;
         }
-
         /* Song progress */
-
         .music-progress {
             display: flex;
             align-items: center;
@@ -138,16 +125,13 @@
             color: #8B1725;
             font-size: 11px;
         }
-
         .music-progress input {
             flex: 1;
             min-width: 0;
             accent-color: #8B1725;
             height: 4px;
         }
-
         /* Music controls */
-
         .music-controls {
             display: flex;
             justify-content: space-around;
@@ -156,7 +140,6 @@
             font-size: 23px;
             margin-top: 12px;
         }
-
         .music-controls button {
             background: transparent;
             color: #8B1725;
@@ -164,7 +147,6 @@
             font-size: 23px;
             cursor: pointer;
         }
-
         #playButton {
             background: #8B1725;
             color: white;
