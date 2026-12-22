@@ -4,278 +4,397 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>memories</title>
+
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #FFFCF8;
+        }
+
         .memory-page {
-    min-height: 100vh;
-    background: #FFFCF8;
-    padding: 15px;
-}
-.memory-frame {
-    position: relative;
-    width: 100%;
-    max-width: 430px;
-    margin: 0 auto;
-}
-.memory-background {
-    width: 100%;
-    display: block;
-}
-.memory-next {
-    display: inline-block;
-    margin-top: 25px;
-    padding: 12px 28px;
-    background: #8B1725;
-    color: white;
-    text-decoration: none;
-    border-radius: 25px;
-    font-size: 15px;
-    transition: 0.3s;
-}
-.memory-next:hover {
-    background: #526B89;
-}
-.memory-caption {
-    position: absolute;
-    top: 125%;
-    left: 10%;
-    width: 80%;
-    text-align: center;
-    color: #8B1725;
-    font-family: 'Comic Sans MS', cursive;
-    font-size: 23px;
-    line-height: 1.5;
-    margin: 0;
-    z-index: 2;
-}
-.music-player {
-    position: absolute;
-    top: 157%;
-    left: 27%;
-    width: 46%;
-    box-sizing: border-box;
-    background: #FFFCF8;
-    border: 2px solid #8B1725;
-    border-radius: 25px;
-    padding: 5px 10px;
-    z-index: 5;
-    box-shadow: 0 3px 5px #00000020;
-}
+            min-height: 100vh;
+            background: #FFFCF8;
+            padding: 15px;
+        }
 
-.music-top {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-.music-icon {
-    width: 55px;
-    height: 45px;
-    object-fit: cover;
-    border-radius: 9px;
-    display: block;
-}
-.music-info {
-    flex: 1;
-    text-align: left;
-}
-.music-info h3 {
-    color: #8B1725;
-    font-size: 15px;
-    margin: 0 0 4px;
-}
-.music-info p {
-    color: #8B1725;
-    font-size: 12px;
-    margin: 0;
-}
-.music-heart {
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    padding: 0;
-}
-.music-heart svg {
-    width: 30px;
-    height: 30px;
-    fill: transparent;
-    stroke: #000000;
-    stroke-width: 1.5;
-    transition: fill 0.3s ease;
-}
-.music-heart.liked svg {
-    fill: #bb0000;
-}
-.music-progress {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    margin-top: 12px;
-    color: #8B1725;
-    font-size: 11px;
-}
+        .memory-frame {
+            position: relative;
+            width: 100%;
+            max-width: 430px;
+            margin: 0 auto;
+        }
 
-.music-progress input {
-    flex: 1;
-    accent-color: #8B1725;
-    height: 4px;
-}
+        .memory-background {
+            width: 100%;
+            display: block;
+        }
 
-.music-controls {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    color: #8B1725;
-    font-size: 23px;
-    margin-top: 12px;
-}
-.music-controls button {
-    background: transparent;
-    color: #8B1725;
-    border: none;
-    font-size: 23px;
-    cursor: pointer;
-}
-#playButton {
-    background: #8B1725;
-    color: white;
-    border-radius: 50%;
-    width: 52px;
-    height: 40px;
-}
-#restartButton {
-    font-size: 30px;
-}
-.skip-button {
-    width: auto;
-    height: auto;
-}
-#restartButton {
-    background: transparent;
-    border: none;
-    color: #8B1725;
-    font-size: 30px;
-    cursor: pointer;
-    padding: 0;
-}
-.skip-button {
-    background: transparent;
-    border: none;
-    color: #8B1725;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: 25px;
-    cursor: pointer;
-    padding: 0;
-}
-.skip-button small {
-    font-size: 12px;
-    margin-top: -7px;
-}
+        .memory-next {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 28px;
+            background: #8B1725;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .memory-next:hover {
+            background: #526B89;
+        }
+
+        /* Caption */
+
+        .memory-caption {
+            width: 80%;
+            margin: 25px auto;
+            text-align: center;
+            color: #8B1725;
+            font-family: 'Comic Sans MS', cursive;
+            font-size: 23px;
+            line-height: 1.5;
+        }
+
+        /* Music player */
+
+        .music-player {
+            width: 80%;
+            max-width: 340px;
+            margin: 25px auto;
+            background: #FFFCF8;
+            border: 2px solid #8B1725;
+            border-radius: 25px;
+            padding: 10px;
+            box-shadow: 0 3px 5px #00000020;
+        }
+
+        .music-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .music-icon {
+            width: 55px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 9px;
+            display: block;
+        }
+
+        .music-info {
+            flex: 1;
+            text-align: left;
+        }
+
+        .music-info h3 {
+            color: #8B1725;
+            font-size: 15px;
+            margin: 0 0 4px;
+        }
+
+        .music-info p {
+            color: #8B1725;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        /* Heart button */
+
+        .music-heart {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            flex-shrink: 0;
+        }
+
+        .music-heart svg {
+            width: 30px;
+            height: 30px;
+            fill: transparent;
+            stroke: #000000;
+            stroke-width: 1.5;
+            transition: fill 0.3s ease;
+        }
+
+        .music-heart.liked svg {
+            fill: #bb0000;
+        }
+
+        /* Song progress */
+
+        .music-progress {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 12px;
+            color: #8B1725;
+            font-size: 11px;
+        }
+
+        .music-progress input {
+            flex: 1;
+            min-width: 0;
+            accent-color: #8B1725;
+            height: 4px;
+        }
+
+        /* Music controls */
+
+        .music-controls {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            color: #8B1725;
+            font-size: 23px;
+            margin-top: 12px;
+        }
+
+        .music-controls button {
+            background: transparent;
+            color: #8B1725;
+            border: none;
+            font-size: 23px;
+            cursor: pointer;
+        }
+
+        #playButton {
+            background: #8B1725;
+            color: white;
+            border-radius: 50%;
+            width: 52px;
+            height: 40px;
+        }
+
+        #restartButton {
+            font-size: 30px;
+            padding: 0;
+        }
+
+        .skip-button {
+            width: auto;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+
+        .skip-button small {
+            font-size: 12px;
+            margin-top: -7px;
+        }
+
     </style>
 </head>
+
 <body>
-    <section>
+
+<section class="memory-page">
+
+    <!-- Background image -->
+
     <div class="memory-frame">
-    <img src="memory-bg.png" class="memory-background">
-</div>
-<div class="music-player">
-    <div class="music-top">
-        <img src="song-cover.webp" class="music-icon" alt="Maula Mere Maula">
-        <div class="music-info">
-            <h3>A Song for You ♡</h3>
-            <p>my favourite person</p>
+        <img src="memory-bg.png" class="memory-background" alt="Memory background">
+    </div>
+
+    <!-- Birthday caption -->
+
+    <p class="memory-caption">
+        Look at the little girl<br>
+        who grew up to become<br>
+        my favourite person to annoy
+    </p>
+
+    <!-- Music player -->
+
+    <div class="music-player">
+
+        <div class="music-top">
+            <img src="song-cover.png"
+                 class="music-icon"
+                 alt="Maula Mere Maula">
+
+            <div class="music-info">
+                <h3>A Song for You ♡</h3>
+                <p>my favourite person</p>
+            </div>
+
+            <button id="heartButton" class="music-heart">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 21s-9-5.8-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.2-9 12-9 12z"/>
+                </svg>
+            </button>
+
         </div>
-        <button id="heartButton" class="music-heart">
-    <svg viewBox="0 0 24 24">
-        <path d="M12 21s-9-5.8-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.2-9 12-9 12z"/>
-    </svg>
-</button>
-    </div>
-    <audio id="birthdaySong">
-    <source src="song.mp3" type="audio/mpeg">
-</audio>
-    <div class="music-progress">
-        <span class="current-time">0:00</span>
-        <input type="range" id="songProgress" value="0" min="0" max="100">
-        <span class="duration">0:00</span>
+
+        <audio id="birthdaySong">
+            <source src="song.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- Progress bar -->
+
+        <div class="music-progress">
+            <span class="current-time">0:00</span>
+
+            <input type="range"
+                   id="songProgress"
+                   value="0"
+                   min="0"
+                   max="100">
+
+            <span class="duration">0:00</span>
+        </div>
+
+        <!-- Controls -->
+
+        <div class="music-controls">
+
+            <span>⤨</span>
+
+            <button id="backwardButton" class="skip-button">
+                <span>↶</span>
+                <small>30</small>
+            </button>
+
+            <button id="playButton">▶</button>
+
+            <button id="forwardButton" class="skip-button">
+                <span>↷</span>
+                <small>30</small>
+            </button>
+
+            <button id="restartButton">⟳</button>
+
+        </div>
+
     </div>
 
-    <div class="music-controls">
-        <span>⤨</span>
-        <button id="backwardButton" class="skip-button">
-    <span>↶</span><small>30</small>
-</button>
-        <button id="playButton">▶</button>
-        <button id="forwardButton" class="skip-button">
-    <span>↷</span><small>30</small>
-</button>
-        <button id="restartButton">⟳</button>
-    </div>
-</div>
-<p class="memory-caption">
-    Look at the little girl<br>
-    who grew up to become<br>
-    my favourite person to annoy
-</p>
+</section>
+
 <script>
-const song = document.getElementById("birthdaySong");
-const playButton = document.getElementById("playButton");
-const progress = document.getElementById("songProgress");
-const currentTime = document.querySelector(".current-time");
-const duration = document.querySelector(".duration");
 
-playButton.addEventListener("click", () => {
-    if (song.paused) {
+    const song = document.getElementById("birthdaySong");
+    const playButton = document.getElementById("playButton");
+    const progress = document.getElementById("songProgress");
+
+    const currentTime = document.querySelector(".current-time");
+    const duration = document.querySelector(".duration");
+
+    const restartButton = document.getElementById("restartButton");
+    const backwardButton = document.getElementById("backwardButton");
+    const forwardButton = document.getElementById("forwardButton");
+    const heartButton = document.getElementById("heartButton");
+
+    // Play and pause
+
+    playButton.addEventListener("click", () => {
+
+        if (song.paused) {
+            song.play();
+            playButton.textContent = "Ⅱ";
+        } else {
+            song.pause();
+            playButton.textContent = "▶";
+        }
+
+    });
+
+    // Restart song
+
+    restartButton.addEventListener("click", () => {
+
+        song.currentTime = 0;
         song.play();
         playButton.textContent = "Ⅱ";
-    } else {
-        song.pause();
+
+    });
+
+    // Go backward 30 seconds
+
+    backwardButton.addEventListener("click", () => {
+
+        song.currentTime = Math.max(0, song.currentTime - 30);
+
+    });
+
+    // Go forward 30 seconds
+
+    forwardButton.addEventListener("click", () => {
+
+        if (Number.isFinite(song.duration)) {
+            song.currentTime = Math.min(
+                song.duration,
+                song.currentTime + 30
+            );
+        }
+
+    });
+
+    // Heart button
+
+    heartButton.addEventListener("click", () => {
+
+        heartButton.classList.toggle("liked");
+
+    });
+
+    // Song duration
+
+    song.addEventListener("loadedmetadata", () => {
+
+        duration.textContent = formatTime(song.duration);
+
+    });
+
+    // Update progress bar
+
+    song.addEventListener("timeupdate", () => {
+
+        progress.value = (song.currentTime / song.duration) * 100 || 0;
+
+        currentTime.textContent = formatTime(song.currentTime);
+
+    });
+
+    // Manually move progress bar
+
+    progress.addEventListener("input", () => {
+
+        if (Number.isFinite(song.duration)) {
+            song.currentTime = (progress.value / 100) * song.duration;
+        }
+
+    });
+
+    // When song ends
+
+    song.addEventListener("ended", () => {
+
         playButton.textContent = "▶";
+
+    });
+
+    // Format song time
+
+    function formatTime(seconds) {
+
+        if (!Number.isFinite(seconds)) return "0:00";
+
+        const min = Math.floor(seconds / 60);
+        const sec = Math.floor(seconds % 60);
+
+        return min + ":" + String(sec).padStart(2, "0");
+
     }
-});
-const restartButton = document.getElementById("restartButton");
-
-restartButton.addEventListener("click", () => {
-    song.currentTime = 0;
-    song.play();
-    playButton.textContent = "Ⅱ";
-});
-song.addEventListener("loadedmetadata", () => {
-    duration.textContent = formatTime(song.duration);
-});
-const backwardButton = document.getElementById("backwardButton");
-const forwardButton = document.getElementById("forwardButton");
-
-backwardButton.addEventListener("click", () => {
-    song.currentTime = Math.max(0, song.currentTime - 10);
-});
-heartButton.addEventListener("click", () => {
-    heartButton.classList.toggle("liked");
-});
-forwardButton.addEventListener("click", () => {
-    song.currentTime = Math.min(song.duration, song.currentTime + 10);
-});
-song.addEventListener("timeupdate", () => {
-    progress.value = (song.currentTime / song.duration) * 100 || 0;
-    currentTime.textContent = formatTime(song.currentTime);
-});
-
-progress.addEventListener("input", () => {
-    song.currentTime = (progress.value / 100) * song.duration;
-});
-
-song.addEventListener("ended", () => {
-    playButton.textContent = "▶";
-});
-
-function formatTime(seconds) {
-    if (!Number.isFinite(seconds)) return "0:00";
-    const min = Math.floor(seconds / 60);
-    const sec = Math.floor(seconds % 60);
-    return min + ":" + String(sec).padStart(2, "0");
-}
 </script>
-</section>
 </body>
 </html>
