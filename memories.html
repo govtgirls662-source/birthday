@@ -199,7 +199,6 @@
     position: relative;
     z-index: 1;
 }
-
 /* Hearts */
 .deco-heart {
     position: absolute;
@@ -209,30 +208,55 @@
     font-weight: bold;
 }
 
+/* Upper four hearts */
 .heart-one {
     top: 180px;
-    left: 12px;
+    left: calc(50% - 390px);
     transform: rotate(-15deg);
 }
 
 .heart-two {
-    top: 330px;
-    right: 15px;
+    top: 300px;
+    right: calc(50% - 390px);
     transform: rotate(12deg);
 }
 
 .heart-three {
-    top: 650px;
-    left: 25px;
+    top: 450px;
+    left: calc(50% - 390px);
     transform: rotate(10deg);
 }
 
 .heart-four {
-    top: 850px;
-    right: 20px;
+    top: 580px;
+    right: calc(50% - 390px);
     transform: rotate(-12deg);
 }
 
+/* Lower four hearts */
+.heart-five {
+    top: 800px;
+    left: calc(50% - 390px);
+    transform: rotate(-12deg);
+}
+
+.heart-six {
+    top: 950px;
+    right: calc(50% - 390px);
+    transform: rotate(15deg);
+}
+
+.heart-seven {
+    top: 1100px;
+    left: calc(50% - 390px);
+    transform: rotate(12deg);
+}
+
+.heart-eight {
+    top: 1250px;
+    right: calc(50% - 390px);
+    transform: rotate(-10deg);
+}
 /* Little hand-drawn rays */
 .deco-rays {
     position: absolute;
@@ -261,12 +285,11 @@
     top: 45px;
     right: 35px;
 }
-
 .rays-two {
-    top: 780px;
-    left: 25px;
+    top: 760px;
+    right: calc(50% - 210px);
+    left: auto;
 }
-
 /* Curved corner lines */
 .deco-line {
     position: absolute;
@@ -281,13 +304,11 @@
     left: -65px;
     transform: rotate(-18deg);
 }
-
 .line-bottom {
     bottom: 5px;
     right: -80px;
     transform: rotate(-25deg);
 }
-
 /* Forever message */
 .forever-text {
     text-align: center;
@@ -303,9 +324,14 @@
 <section class="memory-page">
     <div class="memory-decorations" aria-hidden="true">
     <span class="deco-heart heart-one">♡</span>
-    <span class="deco-heart heart-two">♡</span>
-    <span class="deco-heart heart-three">♡</span>
-    <span class="deco-heart heart-four">♡</span>
+<span class="deco-heart heart-two">♡</span>
+<span class="deco-heart heart-three">♡</span>
+<span class="deco-heart heart-four">♡</span>
+
+<span class="deco-heart heart-five">♡</span>
+<span class="deco-heart heart-six">♡</span>
+<span class="deco-heart heart-seven">♡</span>
+<span class="deco-heart heart-eight">♡</span>
     <span class="deco-rays rays-one">
         <i></i><i></i><i></i>
     </span>
