@@ -181,14 +181,140 @@
             font-size: 12px;
             margin-top: -7px;
         }
+        /* Decoration layer */
+.memory-page {
+    position: relative;
+}
 
+.memory-decorations {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+/* Keep the actual content above decorations */
+.memory-page > :not(.memory-decorations) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Hearts */
+.deco-heart {
+    position: absolute;
+    color: #8B1725;
+    font-family: cursive;
+    font-size: 38px;
+    font-weight: bold;
+}
+
+.heart-one {
+    top: 180px;
+    left: 12px;
+    transform: rotate(-15deg);
+}
+
+.heart-two {
+    top: 330px;
+    right: 15px;
+    transform: rotate(12deg);
+}
+
+.heart-three {
+    top: 650px;
+    left: 25px;
+    transform: rotate(10deg);
+}
+
+.heart-four {
+    top: 850px;
+    right: 20px;
+    transform: rotate(-12deg);
+}
+
+/* Little hand-drawn rays */
+.deco-rays {
+    position: absolute;
+    display: flex;
+    gap: 9px;
+    transform: rotate(25deg);
+}
+
+.deco-rays i {
+    display: block;
+    width: 4px;
+    height: 24px;
+    background: #8B1725;
+    border-radius: 5px;
+}
+
+.deco-rays i:nth-child(2) {
+    transform: translateY(-9px) rotate(15deg);
+}
+
+.deco-rays i:nth-child(3) {
+    transform: translateY(2px) rotate(30deg);
+}
+
+.rays-one {
+    top: 45px;
+    right: 35px;
+}
+
+.rays-two {
+    top: 780px;
+    left: 25px;
+}
+
+/* Curved corner lines */
+.deco-line {
+    position: absolute;
+    width: 180px;
+    height: 65px;
+    border-top: 5px solid #8B1725;
+    border-radius: 50%;
+}
+
+.line-top {
+    top: -35px;
+    left: -65px;
+    transform: rotate(-18deg);
+}
+
+.line-bottom {
+    bottom: 5px;
+    right: -80px;
+    transform: rotate(-25deg);
+}
+
+/* Forever message */
+.forever-text {
+    text-align: center;
+    color: #8B1725;
+    font-family: 'Caveat', cursive;
+    font-size: 27px;
+    font-weight: 600;
+    margin: 25px auto;
+}
     </style>
 </head>
-
 <body>
-
 <section class="memory-page">
-
+    <div class="memory-decorations" aria-hidden="true">
+    <span class="deco-heart heart-one">♡</span>
+    <span class="deco-heart heart-two">♡</span>
+    <span class="deco-heart heart-three">♡</span>
+    <span class="deco-heart heart-four">♡</span>
+    <span class="deco-rays rays-one">
+        <i></i><i></i><i></i>
+    </span>
+    <span class="deco-rays rays-two">
+        <i></i><i></i><i></i>
+    </span>
+    <span class="deco-line line-top"></span>
+    <span class="deco-line line-bottom"></span>
+</div>
     <!-- Childhood photo frame -->
 
     <div class="memory-frame">
@@ -251,6 +377,7 @@
             <button id="restartButton">⟳</button>
         </div>
     </div>
+    <p class="forever-text">♡ forever and always ♡</p>
 </section>
 
 <script>
