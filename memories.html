@@ -21,8 +21,9 @@
             padding: 15px;
         }
 
+        /* Childhood photo frame */
+
         .memory-frame {
-            position: relative;
             width: 100%;
             max-width: 430px;
             margin: 0 auto;
@@ -30,52 +31,44 @@
 
         .memory-background {
             width: 100%;
+            height: auto;
             display: block;
         }
 
-        .memory-next {
-            display: inline-block;
-            margin-top: 25px;
-            padding: 12px 28px;
-            background: #8B1725;
-            color: white;
-            text-decoration: none;
-            border-radius: 25px;
-            font-size: 15px;
-            transition: 0.3s;
+        /* Caption */
+
+        .memory-caption {
+            position: relative;
+            transform: translateY(-10px);
+            width: 80%;
+            margin: 0 auto 25px;
+            text-align: center;
+            color: #8B1725;
+            font-family: 'Comic Sans MS', cursive;
+            font-size: 23px;
+            line-height: 1.5;
         }
 
-        .memory-next:hover {
-            background: #526B89;
-        }
-        .memory-caption {
-    position: relative;
-    transform: translateY(-310px);
-    width: 80%;
-    margin: 0 auto 25px;
-    text-align: center;
-    color: #8B1725;
-    font-family: 'Comic Sans MS', cursive;
-    font-size: 23px;
-    line-height: 1.5;
-}
         /* Music player */
+
         .music-player {
-    width: 85%;
-    max-width: 360px;
-    padding: 4px 10px;
-    margin: 25px auto;
-    background: #FFFCF8;
-    border: 2px solid #8B1725;
-    border-radius: 25px;
-    box-shadow: 0 3px 5px #00000020;
-    transform: translateY(-320px);
-}
+            width: 85%;
+            max-width: 360px;
+            padding: 4px 10px;
+            margin: 25px auto;
+            background: #FFFCF8;
+            border: 2px solid #8B1725;
+            border-radius: 25px;
+            box-shadow: 0 3px 5px #00000020;
+            transform: translateY(-10px);
+        }
+
         .music-top {
             display: flex;
             align-items: center;
             gap: 12px;
         }
+
         .music-icon {
             width: 55px;
             height: 45px;
@@ -83,21 +76,26 @@
             border-radius: 9px;
             display: block;
         }
+
         .music-info {
             flex: 1;
             text-align: left;
         }
+
         .music-info h3 {
             color: #8B1725;
             font-size: 15px;
             margin: 0 0 4px;
         }
+
         .music-info p {
             color: #8B1725;
             font-size: 12px;
             margin: 0;
         }
+
         /* Heart button */
+
         .music-heart {
             background: transparent;
             border: none;
@@ -105,6 +103,7 @@
             padding: 0;
             flex-shrink: 0;
         }
+
         .music-heart svg {
             width: 30px;
             height: 30px;
@@ -113,10 +112,13 @@
             stroke-width: 1.5;
             transition: fill 0.3s ease;
         }
+
         .music-heart.liked svg {
             fill: #bb0000;
         }
+
         /* Song progress */
+
         .music-progress {
             display: flex;
             align-items: center;
@@ -125,13 +127,16 @@
             color: #8B1725;
             font-size: 11px;
         }
+
         .music-progress input {
             flex: 1;
             min-width: 0;
             accent-color: #8B1725;
             height: 4px;
         }
+
         /* Music controls */
+
         .music-controls {
             display: flex;
             justify-content: space-around;
@@ -140,6 +145,7 @@
             font-size: 23px;
             margin-top: 12px;
         }
+
         .music-controls button {
             background: transparent;
             color: #8B1725;
@@ -147,6 +153,7 @@
             font-size: 23px;
             cursor: pointer;
         }
+
         #playButton {
             background: #8B1725;
             color: white;
@@ -174,12 +181,7 @@
             font-size: 12px;
             margin-top: -7px;
         }
-        @media (max-width: 600px) {
-    .memory-background {
-        height: 550px;
-        object-fit: cover;
-    }
-}
+
     </style>
 </head>
 
@@ -187,10 +189,12 @@
 
 <section class="memory-page">
 
-    <!-- Background image -->
+    <!-- Childhood photo frame -->
 
     <div class="memory-frame">
-        <img src="memory-bg.png" class="memory-background" alt="Memory background">
+        <img src="childhood_photo_in_requested_frame.png"
+             class="memory-background"
+             alt="Childhood memory">
     </div>
 
     <!-- Birthday caption -->
@@ -206,6 +210,7 @@
     <div class="music-player">
 
         <div class="music-top">
+
             <img src="song-cover.png"
                  class="music-icon"
                  alt="Maula Mere Maula">
@@ -227,48 +232,28 @@
             <source src="song.mp3" type="audio/mpeg">
         </audio>
 
-        <!-- Progress bar -->
-
         <div class="music-progress">
             <span class="current-time">0:00</span>
-
-            <input type="range"
-                   id="songProgress"
-                   value="0"
-                   min="0"
-                   max="100">
-
+            <input type="range" id="songProgress" value="0" min="0" max="100">
             <span class="duration">0:00</span>
         </div>
-
-        <!-- Controls -->
-
         <div class="music-controls">
-
             <span>⤨</span>
-
             <button id="backwardButton" class="skip-button">
                 <span>↶</span>
                 <small>30</small>
             </button>
-
             <button id="playButton">▶</button>
-
             <button id="forwardButton" class="skip-button">
                 <span>↷</span>
                 <small>30</small>
             </button>
-
             <button id="restartButton">⟳</button>
-
         </div>
-
     </div>
-
 </section>
 
 <script>
-
     const song = document.getElementById("birthdaySong");
     const playButton = document.getElementById("playButton");
     const progress = document.getElementById("songProgress");
@@ -284,7 +269,6 @@
     // Play and pause
 
     playButton.addEventListener("click", () => {
-
         if (song.paused) {
             song.play();
             playButton.textContent = "Ⅱ";
@@ -292,95 +276,75 @@
             song.pause();
             playButton.textContent = "▶";
         }
-
     });
 
     // Restart song
 
     restartButton.addEventListener("click", () => {
-
         song.currentTime = 0;
         song.play();
         playButton.textContent = "Ⅱ";
-
     });
 
     // Go backward 30 seconds
 
     backwardButton.addEventListener("click", () => {
-
         song.currentTime = Math.max(0, song.currentTime - 30);
-
     });
 
     // Go forward 30 seconds
 
     forwardButton.addEventListener("click", () => {
-
         if (Number.isFinite(song.duration)) {
             song.currentTime = Math.min(
                 song.duration,
                 song.currentTime + 30
             );
         }
-
     });
 
     // Heart button
 
     heartButton.addEventListener("click", () => {
-
         heartButton.classList.toggle("liked");
-
     });
 
     // Song duration
 
     song.addEventListener("loadedmetadata", () => {
-
         duration.textContent = formatTime(song.duration);
-
     });
 
     // Update progress bar
 
     song.addEventListener("timeupdate", () => {
-
         progress.value = (song.currentTime / song.duration) * 100 || 0;
-
         currentTime.textContent = formatTime(song.currentTime);
-
     });
 
     // Manually move progress bar
 
     progress.addEventListener("input", () => {
-
         if (Number.isFinite(song.duration)) {
             song.currentTime = (progress.value / 100) * song.duration;
         }
-
     });
 
     // When song ends
 
     song.addEventListener("ended", () => {
-
         playButton.textContent = "▶";
-
     });
 
     // Format song time
 
     function formatTime(seconds) {
-
         if (!Number.isFinite(seconds)) return "0:00";
 
         const min = Math.floor(seconds / 60);
         const sec = Math.floor(seconds % 60);
 
         return min + ":" + String(sec).padStart(2, "0");
-
     }
 </script>
 </body>
